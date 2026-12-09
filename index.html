@@ -1,0 +1,1155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&family=Caveat:wght@600;700&display=swap');
+
+        body {
+            background-color: #fff5f7;
+            background-image: radial-gradient(#ffd6e0 1.8px, transparent 1.8px);
+            background-size: 22px 22px;
+            font-family: 'Quicksand', sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 60px 20px 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow-x: hidden;
+        }
+
+        /* Floating Background Music Toggle */
+        .bgm-toggle {
+            position: fixed;
+            top: 14px;
+            right: 14px;
+            width: auto;
+            padding: 8px 14px;
+            font-size: 13px;
+            border-radius: 20px;
+            background: #ffffff;
+            color: #c2185b;
+            border: 2px solid #f48fb1;
+            box-shadow: 0 4px 12px rgba(244, 143, 177, 0.25);
+            z-index: 3000;
+        }
+        .bgm-toggle:hover {
+            background: #fff0f5;
+        }
+
+        .wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        /* Cute Peeking Teddy Bear Mascot */
+        .cute-mascot {
+            width: 115px;
+            height: 92px;
+            margin: 0 auto -22px auto;
+            position: relative;
+            z-index: 10;
+            animation: gentleBob 2.6s infinite ease-in-out;
+        }
+
+        @keyframes gentleBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 36px 22px 26px 22px;
+            border-radius: 26px;
+            box-shadow: 0 15px 35px rgba(244, 143, 177, 0.22);
+            width: 100%;
+            border: 3px solid #f48fb1;
+            position: relative;
+            box-sizing: border-box;
+            z-index: 5;
+        }
+
+        /* Cute Pastel Ribbon Accent */
+        .ribbon-accent {
+            height: 8px;
+            background: linear-gradient(90deg, #f8bbd0, #f48fb1, #f8bbd0);
+            width: 55%;
+            margin: -36px auto 20px auto;
+            border-radius: 0 0 12px 12px;
+        }
+
+        h2, h3 {
+            color: #d81b60;
+            margin-top: 5px;
+            font-weight: 700;
+        }
+
+        .login-greeting {
+            font-family: 'Caveat', cursive;
+            font-size: 25px;
+            font-weight: 700;
+            color: #c2185b;
+            margin: 4px 0 10px 0;
+            line-height: 1.15;
+        }
+
+        p {
+            color: #5d4037;
+            font-size: 15px;
+        }
+
+        .pass-input {
+            width: 70%;
+            padding: 12px;
+            font-size: 20px;
+            text-align: center;
+            letter-spacing: 6px;
+            border: 2px solid #f48fb1;
+            border-radius: 14px;
+            margin: 10px 0 15px 0;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            color: #c2185b;
+            outline: none;
+            background: #fff9fb;
+        }
+
+        .pass-input:focus {
+            box-shadow: 0 0 12px rgba(244, 143, 177, 0.35);
+        }
+
+        .checkbox-container {
+            margin: 12px 0 20px 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            background: #fff9fb;
+            padding: 12px;
+            border-radius: 14px;
+            border: 2px dashed #f8bbd0;
+        }
+
+        .checkbox-container input {
+            width: 20px;
+            height: 20px;
+            accent-color: #ec407a;
+            cursor: pointer;
+        }
+
+        button {
+            background-color: #ec407a;
+            color: white;
+            border: none;
+            padding: 14px 20px;
+            font-size: 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            width: 100%;
+            font-weight: 700;
+            box-shadow: 0 4px 15px rgba(236, 64, 122, 0.28);
+            font-family: 'Quicksand', sans-serif;
+        }
+
+        button:active { transform: scale(0.96); }
+        button:hover { background-color: #d81b60; }
+
+        .hidden { display: none !important; }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .btn-no {
+            background-color: #fce4ec;
+            color: #ad1457;
+            box-shadow: none;
+        }
+        .btn-no:hover { background-color: #f8bbd0; }
+
+        /* Gift Boxes Grid */
+        .gifts-grid {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 12px;
+        }
+
+        .gift-box {
+            background: #fff9fb;
+            border: 2px solid #f48fb1;
+            border-radius: 18px;
+            padding: 20px 5px;
+            cursor: pointer;
+            flex: 1;
+            transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+        }
+
+        .gift-box:hover {
+            transform: translateY(-5px);
+            background-color: #fce4ec;
+            box-shadow: 0 8px 18px rgba(244, 143, 177, 0.25);
+        }
+
+        .gift-emoji { font-size: 36px; margin-bottom: 6px; }
+        .gift-title { font-size: 14px; color: #c2185b; font-weight: 700; }
+
+        /* Popup Modal (Gift 1 & Gift 2 Menu) */
+        .modal {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(45, 25, 35, 0.55);
+            backdrop-filter: blur(3px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 25px 20px;
+            border-radius: 22px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            position: relative;
+            border: 3px solid #f48fb1;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.15);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .gift-video-player {
+            width: 100%;
+            max-height: 240px;
+            border-radius: 14px;
+            margin-top: 10px;
+            background: #1c1016;
+            box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+        }
+
+        .video-note {
+            font-size: 11px;
+            color: #8d6e63;
+            margin-top: 6px;
+        }
+
+        .close-btn {
+            background: #f5f5f5;
+            color: #666;
+            margin-top: 15px;
+            padding: 10px;
+            box-shadow: none;
+        }
+        .close-btn:hover { background: #e8e8e8; }
+
+        .trait-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+            margin: 15px 0;
+        }
+        .trait-btn {
+            background: linear-gradient(135deg, #f06292, #ec407a);
+            padding: 11px;
+            font-size: 14px;
+            border-radius: 14px;
+        }
+        .trait-btn:hover {
+            background: linear-gradient(135deg, #ec407a, #d81b60);
+        }
+
+        /* FULL-SCREEN HUGE ENVELOPE & LETTER (GIFT 2) */
+        .fullscreen-letter-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(38, 20, 30, 0.85);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .huge-envelope-stage {
+            position: relative;
+            width: 100%;
+            max-width: 360px;
+            height: 480px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            perspective: 1000px;
+        }
+
+        .huge-envelope-body {
+            position: relative;
+            width: 100%;
+            height: 220px;
+            background: #f8bbd0;
+            border-radius: 0 0 18px 18px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+            z-index: 2;
+        }
+
+        .huge-envelope-pocket {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, #fce4ec 50%, #f8bbd0 50%);
+            clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+            border-radius: 0 0 18px 18px;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .huge-envelope-flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 135px;
+            background: #f48fb1;
+            clip-path: polygon(0 0, 100% 0, 50% 100%);
+            transform-origin: top;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 6;
+            backface-visibility: hidden;
+        }
+
+        .huge-envelope-flap.open {
+            transform: rotateX(180deg);
+            z-index: 1;
+        }
+
+        .huge-letter-sheet {
+            position: absolute;
+            bottom: 20px;
+            width: 90%;
+            height: 180px;
+            background: #fffdf9;
+            background-image: linear-gradient(#f3e5f5 1px, transparent 1px);
+            background-size: 100% 28px;
+            border-radius: 14px;
+            padding: 20px 18px;
+            box-sizing: border-box;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            z-index: 3;
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 2px solid #f8bbd0;
+        }
+
+        .huge-letter-sheet.expanded {
+            bottom: 24px;
+            width: 96%;
+            height: 440px;
+            z-index: 10;
+            overflow-y: auto;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.55);
+        }
+
+        .letter-header {
+            font-size: 18px;
+            font-weight: 700;
+            color: #c2185b;
+            margin-bottom: 10px;
+            border-bottom: 2px dashed #f8bbd0;
+            padding-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .letter-body-text {
+            font-size: 15px;
+            color: #4a353b;
+            line-height: 24px;
+            font-weight: 500;
+            flex-grow: 1;
+        }
+
+        .music-pill {
+            display: block;
+            background: #fce4ec;
+            color: #ad1457;
+            border: 1px solid #f48fb1;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .mini-audio {
+            width: 100%;
+            height: 32px;
+            margin-top: 6px;
+        }
+
+        .close-letter-btn {
+            background: #ec407a;
+            color: white;
+            margin-top: 10px;
+            padding: 11px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        /* CUTE 3D BROWN CASE DIARY */
+        .diary-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(38, 22, 28, 0.88);
+            backdrop-filter: blur(6px);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2500;
+            padding: 20px;
+            box-sizing: border-box;
+            perspective: 1600px;
+        }
+
+        .book-container {
+            position: relative;
+            width: 100%;
+            max-width: 345px;
+            height: 480px;
+            transform-style: preserve-3d;
+        }
+
+        .book-back {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #5d3a24;
+            border-radius: 8px 18px 18px 8px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.75);
+            border-left: 14px solid #3e2313;
+            box-sizing: border-box;
+            padding: 12px 12px 12px 6px;
+        }
+
+        .diary-pages-stack {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            background: #fffdf5;
+            border-radius: 4px 12px 12px 4px;
+            box-shadow: inset 8px 0 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .diary-page {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: #fffdf5;
+            background-image:
+                linear-gradient(90deg, transparent 26px, #f8bbd0 26px, #f8bbd0 28px, transparent 28px),
+                linear-gradient(#f0e6ef 1px, transparent 1px);
+            background-size: 100% 100%, 100% 28px;
+            padding: 18px 16px 14px 34px;
+            box-sizing: border-box;
+            text-align: left;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            overflow-y: auto;
+            transform-origin: left center;
+            transition: transform 0.75s cubic-bezier(0.645, 0.045, 0.355, 1), opacity 0.35s ease;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+
+        .diary-page.flipped {
+            transform: rotateY(-170deg);
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .page-number {
+            font-size: 11px;
+            font-weight: 700;
+            color: #ad1457;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px dashed #f48fb1;
+            padding-bottom: 4px;
+            margin-bottom: 6px;
+        }
+
+        .first-page-banner {
+            font-family: 'Caveat', cursive;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.05;
+            color: #c2185b;
+            margin-bottom: 6px;
+        }
+
+        .diary-handwriting {
+            font-family: 'Caveat', cursive;
+            font-size: 19px;
+            line-height: 22px;
+            color: #3e2723;
+            flex-grow: 1;
+        }
+
+        .diary-loop-status {
+            font-size: 11px;
+            font-weight: 700;
+            color: #795548;
+            margin-top: 4px;
+        }
+
+        .diary-signature {
+            font-family: 'Caveat', cursive;
+            font-size: 19px;
+            font-weight: 700;
+            color: #880e4f;
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        .diary-nav-btn {
+            background: #795548;
+            color: #fff8e1;
+            padding: 9px 12px;
+            font-size: 13px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.18);
+            margin-top: 6px;
+        }
+        .diary-nav-btn:hover { background: #5d4037; }
+
+        .book-cover-wrapper {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            transform-origin: left center;
+            transform-style: preserve-3d;
+            transition: transform 0.95s cubic-bezier(0.645, 0.045, 0.355, 1);
+            z-index: 20;
+            cursor: pointer;
+        }
+
+        .book-cover-wrapper.open {
+            transform: rotateY(-180deg);
+            pointer-events: none;
+        }
+
+        .book-front-face {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: linear-gradient(135deg, #79492c 0%, #52301b 100%);
+            border-radius: 8px 18px 18px 8px;
+            border-left: 16px solid #381e0f;
+            border-top: 3px solid #a16b47;
+            border-right: 3px solid #472816;
+            border-bottom: 3px solid #381e0f;
+            box-sizing: border-box;
+            padding: 28px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: inset 0 0 25px rgba(0,0,0,0.4), 0 15px 35px rgba(0,0,0,0.55);
+        }
+
+        .book-inner-face {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: #4a2b18;
+            border-radius: 18px 8px 8px 18px;
+            border-right: 16px solid #381e0f;
+            box-sizing: border-box;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.4);
+        }
+
+        .cover-gold-frame {
+            width: 100%;
+            height: 100%;
+            border: 2px solid #f3d266;
+            border-radius: 12px;
+            padding: 25px 15px;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .cover-emblem {
+            font-size: 46px;
+            margin-bottom: 14px;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.45));
+        }
+
+        .cover-title {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 24px;
+            font-weight: 700;
+            color: #ffe082;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.55);
+            line-height: 1.35;
+        }
+
+        .cover-subtitle {
+            font-size: 12px;
+            color: #ffecb3;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 12px;
+            opacity: 0.9;
+        }
+
+        .tap-open-pill {
+            margin-top: 26px;
+            background: rgba(255, 224, 130, 0.2);
+            border: 1px solid #ffe082;
+            color: #ffe082;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            animation: pulseCover 1.8s infinite;
+        }
+
+        @keyframes pulseCover {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+
+        .close-diary-outer {
+            margin-top: 18px;
+            background: rgba(255,255,255,0.16);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.35);
+            max-width: 200px;
+            padding: 10px;
+            font-size: 14px;
+            box-shadow: none;
+        }
+        .close-diary-outer:hover {
+            background: rgba(255,255,255,0.28);
+        }
+    </style>
+</head>
+<body>
+
+    <button class="bgm-toggle" id="bgmToggleBtn" onclick="toggleBgm()">▶️ Tap for Music</button>
+
+    <div class="wrapper">
+        <!-- CUTE PEEKING TEDDY BEAR MASCOT -->
+        <div class="cute-mascot">
+            <svg viewBox="0 0 200 170" width="100%" height="100%">
+                <circle cx="52" cy="54" r="24" fill="#a16b47" stroke="#4e2a14" stroke-width="3.5"/>
+                <circle cx="52" cy="54" r="13" fill="#f8bbd0"/>
+                <circle cx="148" cy="54" r="24" fill="#a16b47" stroke="#4e2a14" stroke-width="3.5"/>
+                <circle cx="148" cy="54" r="13" fill="#f8bbd0"/>
+                <ellipse cx="100" cy="96" rx="64" ry="54" fill="#b87d56" stroke="#4e2a14" stroke-width="3.5"/>
+                <ellipse cx="100" cy="108" rx="24" ry="18" fill="#fff3e0"/>
+                <circle cx="76" cy="86" r="6.5" fill="#3e2723"/>
+                <circle cx="124" cy="86" r="6.5" fill="#3e2723"/>
+                <circle cx="78" cy="84" r="2.2" fill="#ffffff"/>
+                <circle cx="126" cy="84" r="2.2" fill="#ffffff"/>
+                <ellipse cx="62" cy="102" rx="10" ry="6" fill="#f48fb1" opacity="0.75"/>
+                <ellipse cx="138" cy="102" rx="10" ry="6" fill="#f48fb1" opacity="0.75"/>
+                <ellipse cx="100" cy="102" rx="7" ry="5" fill="#4e2a14"/>
+                <path d="M 91 112 Q 100 120 109 112" fill="none" stroke="#4e2a14" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="52" cy="148" rx="16" ry="11" fill="#b87d56" stroke="#4e2a14" stroke-width="3"/>
+                <ellipse cx="148" cy="148" rx="16" ry="11" fill="#b87d56" stroke="#4e2a14" stroke-width="3"/>
+            </svg>
+        </div>
+
+        <!-- SCREEN 1: CUTE PASSCODE + CHECK -->
+        <div class="card" id="screen-login">
+            <div class="ribbon-accent"></div>
+            <h2>✨ Little Secret Box ✨</h2>
+            <div class="login-greeting">Happy Princess Day.....Aruuuuuu</div>
+            <p>Enter the secret passcode to open your birthday surprise:</p>
+            <input type="password" id="passInput" class="pass-input" maxlength="4" placeholder="••••" inputmode="numeric">
+            <div class="checkbox-container">
+                <input type="checkbox" id="robotCheck">
+                <label for="robotCheck" style="font-weight: 700; color: #6d4c41; font-size: 14px;">I'm ready for surprises 🧸</label>
+            </div>
+            <button onclick="checkAccess()">Open Surprise 🎀</button>
+        </div>
+
+        <!-- SCREEN 2: PLAYFUL INTRO QUESTION -->
+        <div class="card hidden" id="screen-question">
+            <div class="ribbon-accent"></div>
+            <h3 id="question-text">I made something special just for you! 🌸</h3>
+            <p>Do you want to see it?</p>
+            <div class="btn-group" id="btnGroup">
+                <button onclick="showMainHub()">YES! ✨</button>
+                <button class="btn-no" id="noBtn" onclick="handleNoClick()">NO</button>
+            </div>
+        </div>
+
+        <!-- SCREEN 3: MAIN HUB -->
+        <div class="card hidden" id="screen-hub">
+            <div class="ribbon-accent"></div>
+            <h3>Happy Birthday! 🎂</h3>
+            <p style="font-size: 14px; margin-top: -5px; margin-bottom: 25px;">Tap a gift box below to open your surprises</p>
+            
+            <div class="gifts-grid">
+                <div class="gift-box" onclick="openGift(1)">
+                    <div class="gift-emoji">🎸</div>
+                    <div class="gift-title">Gift 1</div>
+                </div>
+                <div class="gift-box" onclick="openGift(2)">
+                    <div class="gift-emoji">💌</div>
+                    <div class="gift-title">Gift 2</div>
+                </div>
+                <div class="gift-box" onclick="openGift(3)">
+                    <div class="gift-emoji">📔</div>
+                    <div class="gift-title">Gift 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL (Gift 1 & Gift 2 Menu) -->
+    <div class="modal hidden" id="giftModal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Surprise!</h3>
+            <p id="modalText" style="color: #5d4037; font-size: 14px; line-height: 1.5;"></p>
+            <div id="modalMedia"></div>
+            <button class="close-btn" onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- FULL-SCREEN HUGE ENVELOPE & LETTER OVERLAY (Gift 2) -->
+    <div class="fullscreen-letter-overlay hidden" id="letterOverlay">
+        <div class="huge-envelope-stage">
+            <div class="huge-envelope-body">
+                <div class="huge-envelope-flap" id="hugeFlap"></div>
+                <div class="huge-letter-sheet" id="hugeLetterSheet">
+                    <div>
+                        <div class="letter-header">
+                            <span id="letterHeading">For You ✨</span>
+                            <span>💌</span>
+                        </div>
+                        <div class="letter-body-text" id="letterBodyText"></div>
+                    </div>
+                    <div>
+                        <div class="music-pill" id="hugeMusicBadge">🔁 Loading audio...</div>
+                        <audio id="traitPlayer" class="mini-audio" controls loop></audio>
+                        <button class="close-letter-btn" onclick="closeHugeLetter()">Fold & Close Letter</button>
+                    </div>
+                </div>
+                <div class="huge-envelope-pocket"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CUTE 3D BROWN CASE DIARY OVERLAY (Gift 3) -->
+    <div class="diary-overlay hidden" id="diaryOverlay">
+        <div class="book-container">
+            
+            <div class="book-cover-wrapper" id="diaryCoverWrapper" onclick="openCaseDiary()">
+                <div class="book-front-face">
+                    <div class="cover-gold-frame">
+                        <div class="cover-emblem">👑✨</div>
+                        <div class="cover-title">Happy Princess Day Aru</div>
+                        <div class="cover-subtitle">Detective Case Diary</div>
+                        <div class="tap-open-pill">Tap to Open Diary 📖</div>
+                    </div>
+                </div>
+                <div class="book-inner-face"></div>
+            </div>
+
+            <div class="book-back">
+                <div class="diary-pages-stack">
+
+                    <!-- PAGE 4: CLUE 3 -->
+                    <div class="diary-page" id="diaryPage4" style="z-index: 1;">
+                        <div>
+                            <div class="page-number">Case File • Clue 3</div>
+                            <div class="diary-handwriting">
+                                Detective Aruuu!!<br>
+                                Now for the last thing you need to sit in front of the mirror of the dressing table.....<br><br>
+                                Place your hand below the dressing table you will find the last item......follow the arrow which are not visible without something you found.......it will guide you to the exact place.....
+                            </div>
+                        </div>
+                        <div>
+                            <div class="diary-signature">— Detective Bobby</div>
+                            <button class="diary-nav-btn" onclick="closeCaseDiary()">Close Diary 📔</button>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 3: CLUE 2 -->
+                    <div class="diary-page" id="diaryPage3" style="z-index: 2;">
+                        <div>
+                            <div class="page-number">Case File • Clue 2</div>
+                            <div class="diary-handwriting">
+                                Detective Aruu!!<br>
+                                Now for the other thing.......you will need the the thing which you required for the first two things you found....<br><br>
+                                The room is dark and you look around the shoulder of Krishna something is written there.....you will find the direction...🤗
+                            </div>
+                        </div>
+                        <div>
+                            <div class="diary-signature">— Detective Bobby</div>
+                            <button class="diary-nav-btn" onclick="flipDiaryPage(3)">Found it! Turn Page ➡️</button>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 2: CLUE 1 -->
+                    <div class="diary-page" id="diaryPage2" style="z-index: 3;">
+                        <div>
+                            <div class="page-number">Case File • Clue 1</div>
+                            <div class="diary-handwriting">
+                                Detective Aruu!!.....when you enter the room...<br>
+                                You can find 2 things.........and the clue for it is...<br><br>
+                                DIRECT + BHAWAR.........<br>
+                                (Hint: look at the place where too much knowledge is collected)
+                            </div>
+                        </div>
+                        <div>
+                            <div class="diary-signature">— Detective Bobby</div>
+                            <button class="diary-nav-btn" onclick="flipDiaryPage(2)">Found it! Turn Page ➡️</button>
+                        </div>
+                    </div>
+
+                    <!-- PAGE 1: OPENING PAGE -->
+                    <div class="diary-page" id="diaryPage1" style="z-index: 4;">
+                        <div>
+                            <div class="page-number">Case File • Page 01</div>
+                            <div class="first-page-banner">Happy Princess Day.....Aruuuuuu</div>
+                            <div class="diary-handwriting">
+                                Hello Detective Aru!<br><br>
+                                Actually your real gifts are hiding somewhere at your house......(Chintu mama ka chatt wala room.....safest option)<br><br>
+                                Hope you can find it.......
+                            </div>
+                        </div>
+                        <div>
+                            <div class="diary-loop-status" id="diaryLoopBadge">🔁 Looping track: diary_loop.mp3</div>
+                            <audio id="diaryPlayer" class="mini-audio" src="diary_loop.mp3" controls loop></audio>
+                            <div class="diary-signature">Regards Detective Bobby</div>
+                            <button class="diary-nav-btn" onclick="flipDiaryPage(1)">Turn Page for Clue 1 ➡️</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+        <button class="close-diary-outer" onclick="closeCaseDiary()">Close Book ✖</button>
+    </div>
+
+    <!-- WHOLE-WEBSITE BACKGROUND MUSIC PLAYER -->
+    <audio id="bgmPlayer" src="bg_music.mp3" loop preload="auto"></audio>
+
+    <script>
+        let bgmEnabled = true;
+
+        function startBgmIfAllowed() {
+            const bgm = document.getElementById('bgmPlayer');
+            const btn = document.getElementById('bgmToggleBtn');
+            if (!bgmEnabled) return;
+
+            bgm.volume = 0.45;
+            bgm.play().then(() => {
+                btn.innerHTML = "🔊 Music: On";
+            }).catch(() => {
+                btn.innerHTML = "▶️ Tap for Music";
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            startBgmIfAllowed();
+        });
+
+        ['pointerdown', 'keydown'].forEach((evtName) => {
+            document.addEventListener(evtName, function unlockOnce() {
+                if (bgmEnabled && document.getElementById('bgmPlayer').paused) {
+                    startBgmIfAllowed();
+                }
+                if (!document.getElementById('bgmPlayer').paused) {
+                    document.removeEventListener(evtName, unlockOnce);
+                }
+            });
+        });
+
+        function pauseBgmForSpecialAudio() {
+            document.getElementById('bgmPlayer').pause();
+        }
+
+        function resumeBgmIfAllowed() {
+            if (bgmEnabled) {
+                startBgmIfAllowed();
+            }
+        }
+
+        function toggleBgm() {
+            const bgm = document.getElementById('bgmPlayer');
+            const btn = document.getElementById('bgmToggleBtn');
+
+            if (bgm.paused) {
+                bgmEnabled = true;
+                bgm.play().then(() => {
+                    btn.innerHTML = "🔊 Music: On";
+                }).catch(() => {
+                    btn.innerHTML = "⚠️ bg_music.mp3 missing";
+                });
+            } else {
+                bgmEnabled = false;
+                bgm.pause();
+                btn.innerHTML = "🔇 Music: Off";
+            }
+        }
+
+        function checkAccess() {
+            const pass = document.getElementById('passInput').value;
+            const isChecked = document.getElementById('robotCheck').checked;
+
+            if (pass !== "1694") {
+                alert('Oops! Wrong passcode, try again 🔒');
+                return;
+            }
+            if (!isChecked) {
+                alert('Tap the little checkbox first! 🧸');
+                return;
+            }
+
+            startBgmIfAllowed();
+            document.getElementById('screen-login').classList.add('hidden');
+            document.getElementById('screen-question').classList.remove('hidden');
+        }
+
+        let noClicks = 0;
+        function handleNoClick() {
+            noClicks++;
+            const qText = document.getElementById('question-text');
+            const noBtn = document.getElementById('noBtn');
+
+            if (noClicks === 1) {
+                qText.innerHTML = "Hey! Don't press No! 🥺<br><br>Pretty please tap YES!";
+            } else {
+                qText.innerHTML = "Haha, now you have to tap YES! ✨🎀";
+                noBtn.style.display = 'none';
+            }
+        }
+
+        function showMainHub() {
+            startBgmIfAllowed();
+            document.getElementById('screen-question').classList.add('hidden');
+            document.getElementById('screen-hub').classList.remove('hidden');
+        }
+
+        function openGift(giftNumber) {
+            const modal = document.getElementById('giftModal');
+            const title = document.getElementById('modalTitle');
+            const text = document.getElementById('modalText');
+            const media = document.getElementById('modalMedia');
+
+            media.innerHTML = '';
+            text.style.display = 'block';
+
+            if (giftNumber === 1) {
+                title.innerHTML = "A Special Tune For You 🎸";
+                text.innerHTML = "I recorded this just for you. Hope it brings a smile to your face!";
+                media.innerHTML = `
+                    <video id="gift1Video" class="gift-video-player" src="guitar_video.mp4" controls playsinline preload="metadata"></video>
+                    <div class="video-note">File: guitar_video.mp4 (place in same folder as index.html)</div>
+                `;
+                modal.classList.remove('hidden');
+
+                const vid = document.getElementById('gift1Video');
+                vid.addEventListener('play', pauseBgmForSpecialAudio);
+                vid.addEventListener('pause', () => {
+                    if (!document.getElementById('giftModal').classList.contains('hidden')) {
+                        resumeBgmIfAllowed();
+                    }
+                });
+                vid.addEventListener('ended', resumeBgmIfAllowed);
+            } else if (giftNumber === 2) {
+                title.innerHTML = "Little Things 🌸";
+                text.innerHTML = "Tap a button below to open an envelope:";
+                media.innerHTML = `
+                    <div class="trait-buttons">
+                        <button class="trait-btn" onclick="openHugeEnvelope('eyes')">Your Eyes 👀</button>
+                        <button class="trait-btn" onclick="openHugeEnvelope('smile')">Your Smile 😊</button>
+                        <button class="trait-btn" onclick="openHugeEnvelope('nose')">Your Cute Nose 👃✨</button>
+                        <button class="trait-btn" onclick="openHugeEnvelope('hair')">Your Hairs 💫</button>
+                        <button class="trait-btn" onclick="openHugeEnvelope('face')">Your Pretty Pretty Face 🌸</button>
+                    </div>
+                `;
+                modal.classList.remove('hidden');
+            } else if (giftNumber === 3) {
+                pauseBgmForSpecialAudio();
+                resetDiaryInstant();
+                document.getElementById('diaryOverlay').classList.remove('hidden');
+                const diaryPlayer = document.getElementById('diaryPlayer');
+                const diaryBadge = document.getElementById('diaryLoopBadge');
+                diaryPlayer.currentTime = 0;
+                diaryPlayer.play().then(() => {
+                    diaryBadge.innerHTML = "🔁 Playing loop: diary_loop.mp3";
+                }).catch(() => {
+                    diaryBadge.innerHTML = "⚠️ Check diary_loop.mp3 in same folder or tap play";
+                });
+            }
+        }
+
+        function openHugeEnvelope(itemType) {
+            const overlay = document.getElementById('letterOverlay');
+            const flap = document.getElementById('hugeFlap');
+            const sheet = document.getElementById('hugeLetterSheet');
+            const heading = document.getElementById('letterHeading');
+            const bodyText = document.getElementById('letterBodyText');
+            const player = document.getElementById('traitPlayer');
+            const badge = document.getElementById('hugeMusicBadge');
+
+            pauseBgmForSpecialAudio();
+            flap.classList.remove('open');
+            sheet.classList.remove('expanded');
+
+            let fileName = "";
+            if (itemType === 'eyes') {
+                heading.innerHTML = "Your Eyes 👀";
+                bodyText.innerHTML = "🧿<br>Literally the most beautiful eyes i have ever seen.....THE BROWN CAT EYES 👁️👁️........<br>Aapki eyes esa lagta h jese koi precious gem ho brown colour ka.....and jese mene pehle bhi kaha tha.......jab aap kajal lagate ho to aapki eyes and look 10× badh jaata h.......bilkul esa lagta h jese kisi ne drawing ki ho and usko kajal se outline kar diya ho...........<br>THE PRETTIEST 🌺";
+                fileName = "eyes_song.mp3";
+            } else if (itemType === 'smile') {
+                heading.innerHTML = "Your Smile 😊";
+                bodyText.innerHTML = "🧿<br>THE SMILE.............Aruuu ji......aapki smile sach me tukda h chaand ka.......aap jab ekdum mann se bina kisi rok tok k haste ho........bahut zyada cute lagte ho....ekdum chote innocent baache ki tarah...🤭 (Sorry for the language)<br>Aapki eyes ekdum choti choti ho jati h...🤭<br>Cheeks ekdum red red cherry ki tarah ho jate h🤭<br>And full face ese glowy glowy ho jata h......";
+                fileName = "smile_song.mp3";
+            } else if (itemType === 'nose') {
+                heading.innerHTML = "Your Cute Nose 👃✨";
+                bodyText.innerHTML = "🧿<br>I must tell you it is the CUTEST feature of your face🤭...but obviously after your EYES..😂<br>Aapka nose itna ese tiny sa lekin bahut cute lagta h aur usse bhi khoobsurat h wo nosepin...ekdum choti si golden ekdum esa lagta h jese aapka nose ko ek golden colour ka til ho....dono ekdum PERFECT HAI (Madhuri Dixit style 😂)....🤭";
+                fileName = "nose_song.mp3";
+            } else if (itemType === 'hair') {
+                heading.innerHTML = "Your Hairs 💫";
+                bodyText.innerHTML = "🧿<br>Hairss.............uff kya hi kahu un Kaali ghani jhulfon k baare me ekdum DARK BLACK WATERFALL jesi lagti h.....jese is song me h.....wese hi jab jab aap aapke hairs open karte ho....MY GOD...mere liye usse zyada sundar kuch ho hi nahi sakta....kya kamaaal  lagte ho aap..uffff😍😍😍😍😍.....mtlb death hi ho jati h jiiiii....<br>Jab aapke hairs open dekh lu to mere cheeks dard karne lag jate h itna blush karne lagta hu me🤭";
+                fileName = "hair_song.mp3";
+            } else if (itemType === 'face') {
+                heading.innerHTML = "Your Pretty Pretty Face 🌸";
+                bodyText.innerHTML = "🧿<br>Shayd ye song ki line..., \"tu te tareya to bhi sona h💫\"...apke face ko dekh kar hi likhi gai hogi 🤭....<br>Kyuki sach me aap mano ya na mano 😂.....<br>Mere liye aapse sundar koi nhi h.....aap jese bhi ho mujhe bahut acche lagte ho...aapko jo khudme flaws dikhte h...wo mere liye kuch importance nhi rakhte.....kyuki.......<br>\"Tu te tareyaa to bhi sona h...tere warga koi na hona hai\"\"<br><br>\"🌙Log kehte h tum tukda ho chaand ka...lekin me kehta hu Chaand bhi h tukda tumhara..🌙\"";
+                fileName = "face_song.mp3";
+            }
+
+            player.loop = true;
+            player.src = fileName;
+            badge.innerHTML = "🔁 Loading loop: " + fileName;
+            overlay.classList.remove('hidden');
+
+            player.play().then(() => {
+                badge.innerHTML = "🔁 Looping: " + fileName;
+            }).catch(() => {
+                badge.innerHTML = "⚠️ Check " + fileName + " in folder or tap play below";
+            });
+
+            setTimeout(() => {
+                flap.classList.add('open');
+            }, 250);
+
+            setTimeout(() => {
+                sheet.classList.add('expanded');
+            }, 750);
+        }
+
+        function closeHugeLetter() {
+            const overlay = document.getElementById('letterOverlay');
+            const flap = document.getElementById('hugeFlap');
+            const sheet = document.getElementById('hugeLetterSheet');
+            const player = document.getElementById('traitPlayer');
+
+            sheet.classList.remove('expanded');
+            setTimeout(() => {
+                flap.classList.remove('open');
+            }, 400);
+
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                player.pause();
+                player.currentTime = 0;
+                resumeBgmIfAllowed();
+            }, 750);
+        }
+
+        function openCaseDiary() {
+            document.getElementById('diaryCoverWrapper').classList.add('open');
+        }
+
+        function flipDiaryPage(pageNumber) {
+            const page = document.getElementById('diaryPage' + pageNumber);
+            if (page) {
+                page.classList.add('flipped');
+            }
+        }
+
+        function resetDiaryInstant() {
+            document.getElementById('diaryCoverWrapper').classList.remove('open');
+            document.getElementById('diaryPage1').classList.remove('flipped');
+            document.getElementById('diaryPage2').classList.remove('flipped');
+            document.getElementById('diaryPage3').classList.remove('flipped');
+        }
+
+        function closeCaseDiary() {
+            const diaryPlayer = document.getElementById('diaryPlayer');
+            diaryPlayer.pause();
+            diaryPlayer.currentTime = 0;
+
+            document.getElementById('diaryPage3').classList.remove('flipped');
+            setTimeout(() => {
+                document.getElementById('diaryPage2').classList.remove('flipped');
+            }, 150);
+            setTimeout(() => {
+                document.getElementById('diaryPage1').classList.remove('flipped');
+            }, 300);
+            setTimeout(() => {
+                document.getElementById('diaryCoverWrapper').classList.remove('open');
+            }, 500);
+            setTimeout(() => {
+                document.getElementById('diaryOverlay').classList.add('hidden');
+                resumeBgmIfAllowed();
+            }, 1350);
+        }
+
+        function closeModal() {
+            const vid = document.getElementById('gift1Video');
+            if (vid) {
+                vid.pause();
+                vid.currentTime = 0;
+            }
+            document.getElementById('giftModal').classList.add('hidden');
+            const player = document.getElementById('traitPlayer');
+            player.pause();
+            player.currentTime = 0;
+            resumeBgmIfAllowed();
+        }
+    </script>
+</body>
+</html>
